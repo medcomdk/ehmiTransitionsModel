@@ -1,0 +1,214 @@
+<svg class="dark " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1251.19 2007.9" width="1251.19" height="2007.9" id="m8edab2__root" data-diagram-type="state">
+  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .m-node .m-shape{fill:var(--m-node-fill);stroke:var(--m-node-stroke);stroke-width:1.5px}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .m-edge-label .m-pill-bg,.mercat .m-edge-label .m-shape{fill:var(--m-pill-bg);stroke:var(--m-pill-border);stroke-width:1px}.mercat .m-edge-label .m-label{fill:var(--m-text-sec)}.mercat .m-group .m-shape{fill:var(--m-group-fill);stroke:var(--m-group-stroke);stroke-width:1px}.mercat .m-group .m-frame{fill:none;stroke:var(--m-group-stroke);stroke-width:1px}.mercat .m-group .m-header{fill:var(--m-group-hdr)}.mercat .m-group .m-label{fill:var(--m-group-text)}.mercat .t-label{font-size:13px;font-weight:500}.mercat .t-group{font-size:12px;font-weight:600}.mercat .t-edge{font-size:11px;font-weight:400}</style>
+  <style data-mercat-style="theme-light">#m8edab2__root{--m-text:#1f1f1f;--m-text-sec:#797979;--m-line:#545454;--m-node-fill:#f8f9fa;--m-node-stroke:#747775;--m-group-fill:#f8f9fa;--m-group-stroke:#747775;--m-group-hdr:#f4f4f4;--m-group-text:#1f1f1f;--m-pill-bg:#fbfbfb;--m-pill-border:#d7d7d7}</style>
+  <style data-mercat-style="theme-dark">#m8edab2__root.dark{--m-text:#e3e3e3;--m-text-sec:#959595;--m-line:#bfbfbf;--m-node-fill:#2d2e30;--m-node-stroke:#8e918f;--m-group-fill:#2d2e30;--m-group-stroke:#8e918f;--m-group-hdr:#292929;--m-group-text:#e3e3e3;--m-pill-bg:#232323;--m-pill-border:#424242}</style>
+  <style data-mercat-style="type">#m8edab2__root .m-node .m-shape.state-start{fill:var(--m-text);stroke:none}#m8edab2__root .m-node .m-shape.state-end-outer{fill:none;stroke:var(--m-text);stroke-width:2px}#m8edab2__root .m-node .m-shape.state-end-inner{fill:var(--m-text);stroke:none}#m8edab2__root .m-group&gt;.m-shape{stroke:none}#m8edab2__root .m-group&gt;.m-header{fill:var(--m-group-hdr);stroke:none}#m8edab2__root .m-group .state-divider{fill:none;stroke:var(--m-node-stroke);stroke-width:1px}#m8edab2__root .m-label.state-group-title{fill:var(--m-text-sec)}</style>
+  <g class="mercat mercat-state" transform="translate(48.71, -35)">
+    <defs>
+      <marker id="m8edab2__mk-arrow" refX="9.45" refY="3.4" markerWidth="10.8" markerHeight="6.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 0 L 10.8 3.4 L 0 6.8 Z" class="m-marker" fill="var(--m-line)" stroke="none"/>
+      </marker>
+    </defs>
+    <g class="m-node m-group" id="m8edab2__group___22Udg_c3_a5ende_20Meddelelsesflow_22_20as_20Outbound" data-role="container">
+      <rect x="-33.71" y="354.9" width="466.88" height="732.5" rx="6" ry="6" class="m-shape"/>
+      <path d="M -33.71 360.9 Q -33.71 354.9, -27.71 354.9 L 427.17 354.9 Q 433.17 354.9, 433.17 360.9 L 433.17 382.9 L -33.71 382.9 Z" class="m-header"/>
+      <line x1="-33.71" y1="382.9" x2="433.17" y2="382.9" class="state-divider"/>
+      <rect x="-33.71" y="354.9" width="466.88" height="732.5" rx="6" ry="6" class="m-frame"/>
+      <text x="-21.71" y="368.9" class="m-label state-group-title t-group" text-anchor="start">"Udgående Meddelelsesflow" as Outbound</text>
+    </g>
+    <g class="m-node m-group" id="m8edab2__group___22Indg_c3_a5ende_20Kvitteringsflow_20_28ACK_29_22_20as_20Inbound" data-role="container">
+      <rect x="478.72" y="354.9" width="446.51" height="1585" rx="6" ry="6" class="m-shape"/>
+      <path d="M 478.72 360.9 Q 478.72 354.9, 484.72 354.9 L 919.23 354.9 Q 925.23 354.9, 925.23 360.9 L 925.23 382.9 L 478.72 382.9 Z" class="m-header"/>
+      <line x1="478.72" y1="382.9" x2="925.23" y2="382.9" class="state-divider"/>
+      <rect x="478.72" y="354.9" width="446.51" height="1585" rx="6" ry="6" class="m-frame"/>
+      <text x="490.72" y="368.9" class="m-label state-group-title t-group" text-anchor="start">"Indgående Kvitteringsflow (ACK)" as Inbound</text>
+    </g>
+    <g class="m-node m-edge" id="m8edab2__edge___5fstart__ModtagetFraEUA__0" data-role="connector">
+      <path d="M 472.41 78 L 472.41 196.65" class="m-path" marker-end="url(#m8edab2__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m8edab2__edge__ModtagetFraEUA__FormatVurdering__0" data-role="connector">
+      <path d="M 453.46 234.9 L 453.46 264.9 Q 453.46 270.9, 447.46 270.9 L 241.34 270.9 Q 235.34 270.9, 235.34 276.9 L 235.34 401.55" class="m-path" marker-end="url(#m8edab2__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m8edab2__edge__FormatVurdering__KonverteretTilModtagerFormat__0" data-role="connector">
+      <path d="M 253.98 439.8 L 253.98 558.45" class="m-path" marker-end="url(#m8edab2__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m8edab2__edge__FormatVurdering__KlarTilAP__0" data-role="connector">
+      <path d="M 216.69 439.8 L 216.69 469.8 Q 216.69 475.8, 210.69 475.8 L 99.29 475.8 Q 93.29 475.8, 93.29 481.8 L 93.29 729.15 Q 93.29 735.15, 99.29 735.15 L 190.6 735.15" class="m-path" marker-end="url(#m8edab2__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m8edab2__edge__KonverteretTilModtagerFormat__KlarTilAP__0" data-role="connector">
+      <path d="M 236.99 596.7 L 236.99 715.35" class="m-path" marker-end="url(#m8edab2__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m8edab2__edge__KlarTilAP__OverdragetTilAP__0" data-role="connector">
+      <path d="M 235.34 753.6 L 235.34 872.25" class="m-path" marker-end="url(#m8edab2__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m8edab2__edge__OverdragetTilAP__AfventerKvittering__0" data-role="connector">
+      <path d="M 217.02 910.5 L 217.02 1029.15" class="m-path" marker-end="url(#m8edab2__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m8edab2__edge__AfventerKvittering__KvitteringModtaget__0" data-role="connector">
+      <path d="M 235.34 1067.4 L 235.34 1097.4 Q 235.34 1103.4, 241.34 1103.4 L 691.75 1103.4 Q 697.75 1103.4, 697.75 1109.4 L 697.75 1254.05" class="m-path" marker-end="url(#m8edab2__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m8edab2__edge__KvitteringModtaget__KvitteringsFormatVurdering__0" data-role="connector">
+      <path d="M 676.59 1292.3 L 676.59 1410.95" class="m-path" marker-end="url(#m8edab2__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m8edab2__edge__KvitteringsFormatVurdering__KvitteringKonverteret__0" data-role="connector">
+      <path d="M 727.65 1449.2 L 727.65 1567.85" class="m-path" marker-end="url(#m8edab2__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m8edab2__edge__KvitteringsFormatVurdering__KlarTilEUARetur__0" data-role="connector">
+      <path d="M 667.85 1449.2 L 667.85 1479.2 Q 667.85 1485.2, 661.85 1485.2 L 591.25 1485.2 Q 585.25 1485.2, 585.25 1491.2 L 585.25 1738.55 Q 585.25 1744.55, 591.25 1744.55 L 630.95 1744.55" class="m-path" marker-end="url(#m8edab2__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m8edab2__edge__KvitteringKonverteret__KlarTilEUARetur__0" data-role="connector">
+      <path d="M 756.25 1606.1 L 756.25 1724.75" class="m-path" marker-end="url(#m8edab2__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m8edab2__edge__KlarTilEUARetur__Afsluttet__0" data-role="connector">
+      <path d="M 697.75 1763 L 697.75 1881.65" class="m-path" marker-end="url(#m8edab2__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m8edab2__edge__Afsluttet___5fend__0" data-role="connector">
+      <path d="M 697.75 1919.9 L 697.75 2000.55" class="m-path" marker-end="url(#m8edab2__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m8edab2__edge__ModtagetFraEUA__Fejlet__0" data-role="connector">
+      <path d="M 491.37 234.9 L 491.37 264.9 Q 491.37 270.9, 497.37 270.9 L 1083.83 270.9 Q 1089.83 270.9, 1089.83 276.9 L 1089.83 1617.65 Q 1089.83 1623.65, 1083.83 1623.65 L 157.14 1623.65 Q 151.14 1623.65, 151.14 1629.65 L 151.14 1750.95" class="m-path" marker-end="url(#m8edab2__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m8edab2__edge__KonverteretTilModtagerFormat__Fejlet__0" data-role="connector">
+      <path d="M 303.68 596.7 L 303.68 626.7 Q 303.68 632.7, 309.68 632.7 L 1033.83 632.7 Q 1039.83 632.7, 1039.83 638.7 L 1039.83 1617.65 Q 1039.83 1623.65, 1033.83 1623.65 L 157.14 1623.65 Q 151.14 1623.65, 151.14 1629.65 L 151.14 1745.78" class="m-path" marker-end="url(#m8edab2__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m8edab2__edge__OverdragetTilAP__Fejlet__0" data-role="connector">
+      <path d="M 253.65 910.5 L 253.65 940.5 Q 253.65 946.5, 259.65 946.5 L 983.83 946.5 Q 989.83 946.5, 989.83 952.5 L 989.83 1617.65 Q 989.83 1623.65, 983.83 1623.65 L 157.14 1623.65 Q 151.14 1623.65, 151.14 1629.65 L 151.14 1740.62" class="m-path" marker-end="url(#m8edab2__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m8edab2__edge__KvitteringModtaget__Fejlet__0" data-role="connector">
+      <path d="M 718.91 1292.3 L 718.91 1322.3 Q 718.91 1328.3, 724.91 1328.3 L 933.83 1328.3 Q 939.83 1328.3, 939.83 1334.3 L 939.83 1617.65 Q 939.83 1623.65, 933.83 1623.65 L 157.14 1623.65 Q 151.14 1623.65, 151.14 1629.65 L 151.14 1735.45" class="m-path" marker-end="url(#m8edab2__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m8edab2__edge__KvitteringKonverteret__Fejlet__0" data-role="connector">
+      <path d="M 709.25 1606.1 L 709.25 1636.1 Q 709.25 1642.1, 703.25 1642.1 L 124.85 1642.1 Q 118.85 1642.1, 118.85 1648.1 L 118.85 1724.75" class="m-path" marker-end="url(#m8edab2__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m8edab2__edge__Fejlet___5fend2__0" data-role="connector">
+      <path d="M 118.85 1763 L 118.85 1888.1" class="m-path" marker-end="url(#m8edab2__mk-arrow)"/>
+    </g>
+    <g class="m-node m-node--state-start" id="m8edab2__node___5fstart" data-role="vertex">
+      <circle cx="472.41" cy="64" r="12" class="m-shape state-start"/>
+    </g>
+    <g class="m-node m-node--rounded" id="m8edab2__node__ModtagetFraEUA" data-role="vertex">
+      <rect x="403.56" y="198" width="137.71" height="36.9" rx="5" ry="5" class="m-shape"/>
+      <text x="472.41" y="216.45" class="m-label t-label" text-anchor="middle">ModtagetFraEUA</text>
+    </g>
+    <g class="m-node m-node--rounded" id="m8edab2__node__FormatVurdering" data-role="vertex">
+      <rect x="167.39" y="402.9" width="135.89" height="36.9" rx="5" ry="5" class="m-shape"/>
+      <text x="235.34" y="421.35" class="m-label t-label" text-anchor="middle">FormatVurdering</text>
+    </g>
+    <g class="m-node m-node--rounded" id="m8edab2__node__KonverteretTilModtagerFormat" data-role="vertex">
+      <rect x="158.29" y="559.8" width="224.09" height="36.9" rx="5" ry="5" class="m-shape"/>
+      <text x="270.34" y="578.25" class="m-label t-label" text-anchor="middle">KonverteretTilModtagerFormat</text>
+    </g>
+    <g class="m-node m-node--rounded" id="m8edab2__node__KlarTilAP" data-role="vertex">
+      <rect x="191.95" y="716.7" width="86.77" height="36.9" rx="5" ry="5" class="m-shape"/>
+      <text x="235.34" y="735.15" class="m-label t-label" text-anchor="middle">KlarTilAP</text>
+    </g>
+    <g class="m-node m-node--rounded" id="m8edab2__node__OverdragetTilAP" data-role="vertex">
+      <rect x="168.39" y="873.6" width="133.88" height="36.9" rx="5" ry="5" class="m-shape"/>
+      <text x="235.34" y="892.05" class="m-label t-label" text-anchor="middle">OverdragetTilAP</text>
+    </g>
+    <g class="m-node m-node--rounded" id="m8edab2__node__AfventerKvittering" data-role="vertex">
+      <rect x="162.9" y="1030.5" width="144.87" height="36.9" rx="5" ry="5" class="m-shape"/>
+      <text x="235.34" y="1048.95" class="m-label t-label" text-anchor="middle">AfventerKvittering</text>
+    </g>
+    <g class="m-node m-node--rounded" id="m8edab2__node__KvitteringModtaget" data-role="vertex">
+      <rect x="622.27" y="1255.4" width="150.96" height="36.9" rx="5" ry="5" class="m-shape"/>
+      <text x="697.75" y="1273.85" class="m-label t-label" text-anchor="middle">KvitteringModtaget</text>
+    </g>
+    <g class="m-node m-node--rounded" id="m8edab2__node__KvitteringsFormatVurdering" data-role="vertex">
+      <rect x="596.06" y="1412.3" width="203.38" height="36.9" rx="5" ry="5" class="m-shape"/>
+      <text x="697.75" y="1430.75" class="m-label t-label" text-anchor="middle">KvitteringsFormatVurdering</text>
+    </g>
+    <g class="m-node m-node--rounded" id="m8edab2__node__KvitteringKonverteret" data-role="vertex">
+      <rect x="650.25" y="1569.2" width="164.99" height="36.9" rx="5" ry="5" class="m-shape"/>
+      <text x="732.75" y="1587.65" class="m-label t-label" text-anchor="middle">KvitteringKonverteret</text>
+    </g>
+    <g class="m-node m-node--rounded" id="m8edab2__node__KlarTilEUARetur" data-role="vertex">
+      <rect x="632.3" y="1726.1" width="130.89" height="36.9" rx="5" ry="5" class="m-shape"/>
+      <text x="697.75" y="1744.55" class="m-label t-label" text-anchor="middle">KlarTilEUARetur</text>
+    </g>
+    <g class="m-node m-node--rounded" id="m8edab2__node__Fejlet" data-role="vertex">
+      <rect x="86.56" y="1726.1" width="64.58" height="36.9" rx="5" ry="5" class="m-shape"/>
+      <text x="118.85" y="1744.55" class="m-label t-label" text-anchor="middle">Fejlet</text>
+    </g>
+    <g class="m-node m-node--rounded" id="m8edab2__node__Afsluttet" data-role="vertex">
+      <rect x="655.48" y="1883" width="84.55" height="36.9" rx="5" ry="5" class="m-shape"/>
+      <text x="697.75" y="1901.45" class="m-label t-label" text-anchor="middle">Afsluttet</text>
+    </g>
+    <g class="m-node m-node--state-end" id="m8edab2__node___5fend2" data-role="vertex">
+      <circle cx="118.85" cy="1901.45" r="12" class="m-shape state-end-outer"/>
+      <circle cx="118.85" cy="1901.45" r="8" class="m-shape state-end-inner"/>
+    </g>
+    <g class="m-node m-node--state-end" id="m8edab2__node___5fend" data-role="vertex">
+      <circle cx="697.75" cy="2013.9" r="12" class="m-shape state-end-outer"/>
+      <circle cx="697.75" cy="2013.9" r="8" class="m-shape state-end-inner"/>
+    </g>
+    <g class="m-edge-label">
+      <rect x="375.01" y="119.2" width="194.81" height="37.6" rx="2" ry="2" class="m-pill-bg"/>
+      <text x="472.41" y="138" class="m-label t-edge" text-anchor="middle"><tspan x="472.41" dy="-7.15px">Sender EUA afleverer meddelelse</tspan><tspan x="472.41" dy="14.3px">(OrigMsgID + Modtager Public Info)</tspan></text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="152.16" y="311.93" width="166.35" height="37.6" rx="2" ry="2" class="m-pill-bg"/>
+      <text x="235.34" y="330.73" class="m-label t-edge" text-anchor="middle"><tspan x="235.34" dy="-7.15px">MSH validerer unik OrigMsgID</tspan><tspan x="235.34" dy="14.3px">og sammenligner formater</tspan></text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="139.59" y="488.15" width="228.78" height="23.3" rx="11.65" ry="11.65" class="m-pill-bg"/>
+      <text x="253.98" y="499.8" class="m-label t-edge" text-anchor="middle">[EUA-format != Modtager Public-format]</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="-18.71" y="604.49" width="223.99" height="37.6" rx="2" ry="2" class="m-pill-bg"/>
+      <text x="93.29" y="623.29" class="m-label t-edge" text-anchor="middle"><tspan x="93.29" dy="-7.15px">[EUA-format == Modtager Public-format]</tspan><tspan x="93.29" dy="14.3px">(MsgID = OrigMsgID)</tspan></text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="149.39" y="662.27" width="175.2" height="23.3" rx="11.65" ry="11.65" class="m-pill-bg"/>
+      <text x="236.99" y="673.92" class="m-label t-edge" text-anchor="middle">Opret Provenance (derivation)</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="134.11" y="794.8" width="202.44" height="37.6" rx="2" ry="2" class="m-pill-bg"/>
+      <text x="235.34" y="813.6" class="m-label t-edge" text-anchor="middle"><tspan x="235.34" dy="-7.15px">MSH overdrager MsgID til Sender AP</tspan><tspan x="235.34" dy="14.3px">(SMP-opslag &amp; eDelivery afsendelse)</tspan></text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="115.78" y="951.7" width="202.48" height="37.6" rx="2" ry="2" class="m-pill-bg"/>
+      <text x="217.02" y="970.5" class="m-label t-edge" text-anchor="middle"><tspan x="217.02" dy="-7.15px">Leveret til Modtager AP / MSH / EUA</tspan><tspan x="217.02" dy="14.3px">(EDS: ehmi-delivered)</tspan></text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="622" y="1160.6" width="151.5" height="37.6" rx="2" ry="2" class="m-pill-bg"/>
+      <text x="697.75" y="1179.4" class="m-label t-edge" text-anchor="middle"><tspan x="697.75" dy="-7.15px">Modtager EUA sender ACK</tspan><tspan x="697.75" dy="14.3px">(AckID, Ref: MsgID)</tspan></text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="597.72" y="1497.55" width="259.86" height="23.3" rx="11.65" ry="11.65" class="m-pill-bg"/>
+      <text x="727.65" y="1509.2" class="m-label t-edge" text-anchor="middle">[Modtager ACK-format != Sender EUA-format]</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="493.72" y="1646.1" width="255.07" height="37.6" rx="2" ry="2" class="m-pill-bg"/>
+      <text x="621.25" y="1664.9" class="m-label t-edge" text-anchor="middle"><tspan x="621.25" dy="-7.15px">[Modtager ACK-format == Sender EUA-format]</tspan><tspan x="621.25" dy="14.3px">(EuaAckID = AckID)</tspan></text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="668.65" y="1698.8" width="175.2" height="23.3" rx="11.65" ry="11.65" class="m-pill-bg"/>
+      <text x="756.25" y="1710.45" class="m-label t-edge" text-anchor="middle">Opret Provenance (derivation)</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="589.71" y="1804.2" width="216.07" height="37.6" rx="2" ry="2" class="m-pill-bg"/>
+      <text x="697.75" y="1823" class="m-label t-edge" text-anchor="middle"><tspan x="697.75" dy="-7.15px">Aflever kvittering til Sender Backend EP</tspan><tspan x="697.75" dy="14.3px">(S_BE_*, ConvAckID, Ref: OrigMsgID)</tspan></text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="992.17" y="605.4" width="195.31" height="23.3" rx="11.65" ry="11.65" class="m-pill-bg"/>
+      <text x="1089.83" y="617.05" class="m-label t-edge" text-anchor="middle">Dublet OrigMsgID / Valideringsfejl</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="250.04" y="603.05" width="107.29" height="23.3" rx="11.65" ry="11.65" class="m-pill-bg"/>
+      <text x="303.68" y="614.7" class="m-label t-edge" text-anchor="middle">Konverteringsfejl</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="220.69" y="916.85" width="121.16" height="23.3" rx="11.65" ry="11.65" class="m-pill-bg"/>
+      <text x="281.27" y="928.5" class="m-label t-edge" text-anchor="middle">eDelivery / SMP fejl</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="678.38" y="1298.65" width="117.05" height="23.3" rx="11.65" ry="11.65" class="m-pill-bg"/>
+      <text x="736.91" y="1310.3" class="m-label t-edge" text-anchor="middle">Ukendt Ref: MsgID</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="318.02" y="1630.45" width="131.44" height="23.3" rx="11.65" ry="11.65" class="m-pill-bg"/>
+      <text x="383.74" y="1642.1" class="m-label t-edge" text-anchor="middle">ACK konverteringsfejl</text>
+    </g>
+  </g>
+</svg>

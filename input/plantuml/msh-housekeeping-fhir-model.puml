@@ -1,0 +1,84 @@
+@startuml
+title MSH Husholdning - Udtrykt i HL7 FHIR R4 Ressourcer (EHMI / MedCom)
+
+skinparam linetype ortho
+skinparam class {
+    BackgroundColor<<Org>> #E8F4F8
+    BorderColor<<Org>> #2B7A9B
+    BackgroundColor<<Ep>> #EBF7EB
+    BorderColor<<Ep>> #388E3C
+    BackgroundColor<<Comm>> #F9F5E3
+    BorderColor<<Comm>> #B59B2B
+    BackgroundColor<<Audit>> #F5EEF8
+    BorderColor<<Audit>> #7D3C98
+}
+
+class "Organization\n(EerMessagingOrganization)" as Org <<Org>> {
+    + id : id
+    + identifier : Identifier[1..*] {system, value, type}
+    + active : boolean
+    + name : string
+    + extension[isLocalTenant] : boolean
+}
+
+class "Endpoint\n(EerEndpoint)" as Ep <<Ep>> {
+    + id : id
+    + identifier : Identifier[1..*] {system, value, type}
+    + status : code {active | off}
+    + connectionType : Coding {eDelivery | backend}
+    + managingOrganization : Reference(Organization)
+    + payloadType : CodeableConcept[1..*] {EDIFACT | OIOXML | FHIR}
+    + address : url
+}
+
+class "Communication\n(Outbound Message Correlation)" as MsgComm <<Comm>> {
+    + id : id
+    + identifier[origMsgId] : Identifier {globally unique}
+    + identifier[outboundMsgId] : Identifier {globally unique}
+    + status : code {preparation | in-progress | completed | entered-in-error}
+    + category : CodeableConcept {BusinessMessage}
+    + medium : CodeableConcept[1..2] {euaFormat, publicFormat}
+    + sender : Reference(Organization)
+    + recipient : Reference(Organization)
+    + sent : dateTime
+    + extension[senderBackendEndpoint] : Reference(Endpoint)
+    + extension[receiverPublicEndpoint] : Reference(Endpoint)
+    + extension[isConverted] : boolean
+}
+
+class "Communication\n(Receipt / ACK Correlation)" as AckComm <<Comm>> {
+    + id : id
+    + identifier[inboundAckId] : Identifier {globally unique}
+    + identifier[outboundEuaAckId] : Identifier {globally unique}
+    + status : code {completed | not-done}
+    + category : CodeableConcept {Acknowledgement}
+    + inResponseTo : Reference(Communication)
+    + medium : CodeableConcept[1..2] {inboundFormat, outboundEuaFormat}
+    + sender : Reference(Organization)
+    + recipient : Reference(Organization)
+    + received : dateTime
+    + extension[ackOutcome] : code {POSITIVE | NEGATIVE}
+    + extension[isConverted] : boolean
+}
+
+class "Provenance\n(EDS Delivery & Conversion Event)" as Prov <<Audit>> {
+    + id : id
+    + target : Reference(Communication)[1..*]
+    + occurredDateTime : dateTime
+    + recorded : instant
+    + activity : CodeableConcept {received | converted | delivered | error}
+    + agent.who : Reference(Device | Organization) {EUA | MSH | AP}
+    + agent.role : CodeableConcept {stationRole}
+    + entity.role : code {source | derivation}
+    + entity.what : Identifier {reportedMsgId}
+}
+
+' Relationer
+Org "1" <-- "1..*" Ep : managingOrganization
+Org "1" <-- "0..*" MsgComm : sender / recipient
+Ep "1" <-- "0..*" MsgComm : senderBackend / receiverPublic
+MsgComm "1" <-- "0..*" AckComm : inResponseTo
+MsgComm "1" <-- "0..*" Prov : target (Message EDS)
+AckComm "1" <-- "0..*" Prov : target (Receipt EDS)
+
+@enduml

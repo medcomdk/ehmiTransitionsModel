@@ -1,0 +1,53 @@
+@startuml
+title 8. Afsender (OIOXML) -> Modtager (FHIR)
+
+box "Sender Organisation" #F4F9FB
+    participant "Sender EUA\n(Backend Endpoint:\nS_BE_OIOXML)" as S_EUA
+    participant "Sender MSH\n(Public Endpoint:\nS_PUB_FHIR)" as S_MSH
+    database "MSH Husholdning\n(Korrelationslager)" as S_DB
+    participant "Sender AP\n(SMP Kapabilitet)" as S_AP
+end box
+
+participant "EAS" as EAS
+participant "EER" as EER
+participant "SMP" as SMP
+
+box "Modtager Organisation" #F6FBF6
+    participant "Modtager AP\n(SMP Kapabilitet)" as R_AP
+    participant "Modtager MSH\n(Public Endpoint:\nR_PUB_FHIR)" as R_MSH
+    participant "Modtager EUA\n(Backend Endpoint:\nR_BE_FHIR)" as R_EUA
+end box
+
+S_EUA -> EAS : Opslag på Modtager GLN (5790000222222)
+EAS -> EER : Hent Modtager Public Endpoint
+EER --> EAS : Returnerer R_PUB_FHIR (system: https://www.gs1.org/gln)
+EAS --> S_EUA : Returnerer Modtager public adresseinfo (FHIR)
+
+S_EUA -> S_MSH : Aflever OIOXML meddelelse (OrigMsgID) + Modtager adresseinfo
+S_MSH -> S_MSH : Konverter meddelelse: OIOXML -> FHIR\nTildel ny identifier: MsgID (OrigMsgID tilbageholdes lokalt)
+S_MSH -> S_DB : Gem korrelation:\n(MsgID <-> OrigMsgID, Format: OIOXML, Endpoint: S_BE_OIOXML)
+
+S_MSH -> S_AP : Overdrag FHIR (MsgID) til eDelivery afsendelse
+S_AP -> SMP : Opslag på Modtager AP / kapabilitet (FHIR)
+SMP --> S_AP : Returnerer Modtager AP endpoint (R_PUB_FHIR)
+
+S_AP -> R_AP : Send FHIR meddelelse (MsgID)
+R_AP -> R_MSH : Aflever til Public Endpoint (R_PUB_FHIR, MsgID)
+
+R_MSH -> EER : Opslag på eget Backend Endpoint format
+EER --> R_MSH : Returnerer R_BE_FHIR (FHIR)
+note over R_MSH : Beslutning: Ingen konvertering nødvendig\n(FHIR == FHIR)
+
+R_MSH -> R_EUA : Lever til Backend Endpoint (R_BE_FHIR, MsgID)
+
+R_EUA --> R_MSH : Kvittering fra EUA (FHIR ACK, AckID, Ref: MsgID)
+R_MSH --> R_AP : Kvittering (FHIR ACK, AckID, Ref: MsgID)
+R_AP --> S_AP : Kvittering (FHIR ACK, AckID, Ref: MsgID)
+S_AP --> S_MSH : Kvittering (FHIR ACK, AckID, Ref: MsgID)
+
+S_MSH -> S_DB : Slå korrelation op på Ref: MsgID
+S_DB --> S_MSH : Returnerer: OrigMsgID, Format=OIOXML, Endpoint=S_BE_OIOXML
+S_MSH -> S_MSH : Konverter kvittering: FHIR ACK -> OIOXML ACK\nTildel ny identifier: ConvAckID & genskab Ref: OrigMsgID
+S_MSH -> S_DB : Gem kvitteringskorrelation (ConvAckID <-> AckID)
+S_MSH --> S_EUA : Kvittering til Backend Endpoint\n(S_BE_OIOXML: OIOXML ACK, ConvAckID, Ref: OrigMsgID)
+@enduml

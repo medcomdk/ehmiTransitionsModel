@@ -1,0 +1,77 @@
+@startuml
+title EHMI Endpoint Register (EER) - Sender Organisation
+
+skinparam class {
+    BackgroundColor<<Organization>> #E8F4F8
+    BorderColor<<Organization>> #2B7A9B
+    BackgroundColor<<Backend>> #F9F5E3
+    BorderColor<<Backend>> #B59B2B
+    BackgroundColor<<Public>> #EBF7EB
+    BorderColor<<Public>> #388E3C
+}
+
+class "eerOrganiszation : EerMessagingOrganization" as eerOrganiszation <<Organization>> {
+    + id : "org-sender-01"
+    + name : "Sender Sundhedsenhed"
+    + sorId : "1122334455"
+    + gln : "5790000111111"
+}
+
+' Sender Backend Endpoints
+class "S_BE_EDIFACT : EerEndpoint" as S_BE_EDI <<Backend>> {
+    + endpointType : "backend"
+    + format : "EDIFACT"
+    + identifier.value : "5790000111111"
+    + identifier.system : "urn:oid:1.2.208.176.1.1"
+    + identifier.type : "GLN-EDIFACT"
+}
+
+class "S_BE_OIOXML : EerEndpoint" as S_BE_XML <<Backend>> {
+    + endpointType : "backend"
+    + format : "OIOXML"
+    + identifier.value : "5790000111111"
+    + identifier.system : "http://medcomehmi.dk/ig/terminology/CodeSystem/gln-oioxml"
+    + identifier.type : "GLN-OIOXML"
+}
+
+class "S_BE_FHIR : EerEndpoint" as S_BE_FHIR <<Backend>> {
+    + endpointType : "backend"
+    + format : "FHIR"
+    + identifier.value : "5790000111111"
+    + identifier.system : "https://www.gs1.org/gln"
+    + identifier.type : "GLN-FHIR"
+}
+
+' Sender Public Endpoints
+class "S_PUB_EDIFACT : EerEndpoint" as S_PUB_EDI <<Public>> {
+    + endpointType : "public"
+    + format : "EDIFACT"
+    + identifier.value : "5790000111111"
+    + identifier.system : "urn:oid:1.2.208.176.1.1"
+    + identifier.type : "GLN-EDIFACT"
+}
+
+class "S_PUB_OIOXML : EerEndpoint" as S_PUB_XML <<Public>> {
+    + endpointType : "public"
+    + format : "OIOXML"
+    + identifier.value : "5790000111111"
+    + identifier.system : "http://medcomehmi.dk/ig/terminology/CodeSystem/gln-oioxml"
+    + identifier.type : "GLN-OIOXML"
+}
+
+class "S_PUB_FHIR : EerEndpoint" as S_PUB_FHIR <<Public>> {
+    + endpointType : "public"
+    + format : "FHIR"
+    + identifier.value : "5790000111111"
+    + identifier.system : "https://www.gs1.org/gln"
+    + identifier.type : "GLN-FHIR"
+}
+
+eerOrganiszation "1" <-- "1" S_BE_EDI : managingOrganization
+eerOrganiszation "1" <-- "1" S_BE_XML : managingOrganization
+eerOrganiszation "1" <-- "1" S_BE_FHIR : managingOrganization
+eerOrganiszation "1" <-- "1" S_PUB_EDI : managingOrganization
+eerOrganiszation "1" <-- "1" S_PUB_XML : managingOrganization
+eerOrganiszation "1" <-- "1" S_PUB_FHIR : managingOrganization
+
+@enduml

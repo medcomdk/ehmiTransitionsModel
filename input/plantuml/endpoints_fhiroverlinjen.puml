@@ -1,0 +1,58 @@
+@startuml
+title 1. Afsender (EDIFACT) -> [FHIR Transport] -> Modtager (EDIFACT)
+
+box "Sender Organisation" #F4F9FB
+    participant "Sender EUA\n(Backend Endpoint:\nS_BE_EDIFACT)" as S_EUA
+    participant "Sender MSH\n(Public Endpoint:\nS_PUB_FHIR)" as S_MSH
+    database "Sender MSH\nHusholdning" as S_DB
+    participant "Sender AP\n(SMP Kapabilitet)" as S_AP
+end box
+
+participant "EAS" as EAS
+participant "EER" as EER
+participant "SMP" as SMP
+
+box "Modtager Organisation" #F6FBF6
+    participant "Modtager AP\n(SMP Kapabilitet)" as R_AP
+    participant "Modtager MSH\n(Public Endpoint:\nR_PUB_FHIR)" as R_MSH
+    database "Modtager MSH\nHusholdning" as R_DB
+    participant "Modtager EUA\n(Backend Endpoint:\nR_BE_EDIFACT)" as R_EUA
+end box
+
+S_EUA -> EAS : Opslag på Modtager GLN (5790000222222)
+EAS -> EER : Hent Modtager Public Endpoint (Tvunget FHIR)
+EER --> EAS : Returnerer R_PUB_FHIR (system: https://www.gs1.org/gln)
+EAS --> S_EUA : Returnerer Modtager public adresseinfo (FHIR)
+
+S_EUA -> S_MSH : Aflever EDIFACT meddelelse (SenderOrigMsgID) + Modtager info
+S_MSH -> S_MSH : Konverter: EDIFACT -> FHIR\nTildel nyt globalt ID: FhirMsgID
+S_MSH -> S_DB : Gem korrelation:\n(FhirMsgID <-> SenderOrigMsgID, Format: EDIFACT, EP: S_BE_EDIFACT)
+
+S_MSH -> S_AP : Overdrag FHIR (FhirMsgID) til eDelivery afsendelse
+S_AP -> SMP : Opslag på Modtager AP / kapabilitet (FHIR)
+SMP --> S_AP : Returnerer Modtager AP endpoint (R_PUB_FHIR)
+
+S_AP -> R_AP : Send FHIR meddelelse (FhirMsgID)
+R_AP -> R_MSH : Aflever til Public Endpoint (R_PUB_FHIR, FhirMsgID)
+
+R_MSH -> EER : Opslag på eget Backend Endpoint format
+EER --> R_MSH : Returnerer R_BE_EDIFACT (EDIFACT)
+R_MSH -> R_MSH : Beslutning: Konverter FHIR -> EDIFACT\nTildel nyt ID: ReceiverMsgID
+R_MSH -> R_DB : Gem korrelation:\n(ReceiverMsgID <-> FhirMsgID, Format: EDIFACT)
+
+R_MSH -> R_EUA : Lever til Backend Endpoint (R_BE_EDIFACT, ReceiverMsgID)
+
+R_EUA --> R_MSH : Kvittering fra EUA (EDIFACT ACK, ReceiverAckID, Ref: ReceiverMsgID)
+R_MSH -> R_DB : Slå korrelation op på Ref: ReceiverMsgID
+R_DB --> R_MSH : Returnerer: FhirMsgID
+R_MSH -> R_MSH : Konverter kvittering: EDIFACT ACK -> FHIR ACK\nTildel nyt ID: FhirAckID (Ref: FhirMsgID)
+
+R_MSH --> R_AP : Kvittering (FHIR ACK, FhirAckID, Ref: FhirMsgID)
+R_AP --> S_AP : Kvittering (FHIR ACK, FhirAckID, Ref: FhirMsgID)
+S_AP --> S_MSH : Kvittering (FHIR ACK, FhirAckID, Ref: FhirMsgID)
+
+S_MSH -> S_DB : Slå korrelation op på Ref: FhirMsgID
+S_DB --> S_MSH : Returnerer: SenderOrigMsgID, Format=EDIFACT, EP=S_BE_EDIFACT
+S_MSH -> S_MSH : Konverter kvittering: FHIR ACK -> EDIFACT ACK\nTildel nyt ID: SenderAckID (Ref: SenderOrigMsgID)
+S_MSH --> S_EUA : Kvittering til Backend Endpoint\n(S_BE_EDIFACT: EDIFACT ACK, SenderAckID, Ref: SenderOrigMsgID)
+@enduml

@@ -1,0 +1,66 @@
+@startuml
+title MSH Husholdning - Tilstandsdiagram (State Machine) for Meddelelse & Kvittering
+
+skinparam state {
+    BackgroundColor #F4F9FB
+    BorderColor #2B7A9B
+    ArrowColor #2B7A9B
+}
+
+[*] --> ModtagetFraEUA : Sender EUA afleverer meddelelse\n(OrigMsgID + Modtager Public Info)
+
+state "Udgående Meddelelsesflow" as Outbound {
+    ModtagetFraEUA : status = preparation
+    ModtagetFraEUA : Gem OrigMsgID, Sender Org & Backend EP i MSH
+
+    ModtagetFraEUA --> FormatVurdering : MSH validerer unik OrigMsgID\nog sammenligner formater
+
+    state FormatVurdering <<choice>>
+    FormatVurdering --> KonverteretTilModtagerFormat : [EUA-format != Modtager Public-format]
+    FormatVurdering --> KlarTilAP : [EUA-format == Modtager Public-format]\n(MsgID = OrigMsgID)
+
+    KonverteretTilModtagerFormat : status = preparation
+    KonverteretTilModtagerFormat : Konverter payload & tildel nyt globalt MsgID
+    KonverteretTilModtagerFormat : Gem korrelation (MsgID <-> OrigMsgID)
+    KonverteretTilModtagerFormat --> KlarTilAP : Opret Provenance (derivation)
+
+    KlarTilAP : status = in-progress
+    KlarTilAP --> OverdragetTilAP : MSH overdrager MsgID til Sender AP\n(SMP-opslag & eDelivery afsendelse)
+
+    OverdragetTilAP : status = in-progress
+    OverdragetTilAP --> AfventerKvittering : Leveret til Modtager AP / MSH / EUA\n(EDS: ehmi-delivered)
+}
+
+state "Indgående Kvitteringsflow (ACK)" as Inbound {
+    AfventerKvittering : status = in-progress
+    AfventerKvittering --> KvitteringModtaget : Modtager EUA sender ACK\n(AckID, Ref: MsgID)
+
+    KvitteringModtaget : MSH slår Ref: MsgID op i husholdning
+    KvitteringModtaget : Finder OrigMsgID & Sender Backend EP
+    KvitteringModtaget --> KvitteringsFormatVurdering
+
+    state KvitteringsFormatVurdering <<choice>>
+    KvitteringsFormatVurdering --> KvitteringKonverteret : [Modtager ACK-format != Sender EUA-format]
+    KvitteringsFormatVurdering --> KlarTilEUARetur : [Modtager ACK-format == Sender EUA-format]\n(EuaAckID = AckID)
+
+    KvitteringKonverteret : Konverter ACK til Sender EUA-format
+    KvitteringKonverteret : Tildel nyt globalt ConvAckID & genskab Ref: OrigMsgID
+    KvitteringKonverteret --> KlarTilEUARetur : Opret Provenance (derivation)
+
+    KlarTilEUARetur --> Afsluttet : Aflever kvittering til Sender Backend EP\n(S_BE_*, ConvAckID, Ref: OrigMsgID)
+}
+
+Afsluttet : status = completed
+Afsluttet --> [*]
+
+' Fejlhåndtering
+ModtagetFraEUA --> Fejlet : Dublet OrigMsgID / Valideringsfejl
+KonverteretTilModtagerFormat --> Fejlet : Konverteringsfejl
+OverdragetTilAP --> Fejlet : eDelivery / SMP fejl
+KvitteringModtaget --> Fejlet : Ukendt Ref: MsgID
+KvitteringKonverteret --> Fejlet : ACK konverteringsfejl
+
+Fejlet : status = entered-in-error / not-done
+Fejlet --> [*]
+
+@enduml
